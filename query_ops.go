@@ -82,7 +82,11 @@ func (t *Tree) QuerySubtree(ctx context.Context, root string) (SubtreeResult, er
 	}
 	return SubtreeResult{
 		Root:   root,
-		Nodes:  t.subtreeNodesCache,
+		// copyNodes decouples the returned slice from the internal
+		// subtreeNodesCache: a caller mutating res.Nodes must not be able to
+		// corrupt the cache (and thus subsequent QuerySubtree / Detach /
+		// ExportSubtreeCSV results). The cache itself is left untouched.
+		Nodes:  copyNodes(t.subtreeNodesCache),
 		Totals: aggregate.CopyMap(totals),
 	}, nil
 }

@@ -55,6 +55,28 @@ func nodesFromStore(list []nodestore.Node) []Node {
     return out
 }
 
+// copyNodes returns a slice that shares no backing array or map with the
+// input, so callers can mutate the result without affecting any internal
+// cache that the source came from.
+func copyNodes(in []Node) []Node {
+    if in == nil {
+        return nil
+    }
+    out := make([]Node, len(in))
+    for i, n := range in {
+        out[i] = Node{
+            Path:       n.Path,
+            Parent:     n.Parent,
+            Local:      copyFloatMap(n.Local),
+            RolledUp:   copyFloatMap(n.RolledUp),
+            Created:    n.Created,
+            Updated:    n.Updated,
+            ChildCount: n.ChildCount,
+        }
+    }
+    return out
+}
+
 func toRollupInputs(nodes []Node) []rollup.NodeInput {
     byParent := make(map[string][]Node)
     for _, n := range nodes {
