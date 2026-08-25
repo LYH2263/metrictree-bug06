@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <title>metrictree 指标树</title>
+  <link rel="stylesheet" href="/static/style.css"/>
+</head>
+<body>
+  <header>
+    <h1>metrictree 层级指标树</h1>
+    <p id="health"></p>
+    <p id="stats"></p>
+  </header>
+  <section class="toolbar">
+    <input id="subtreeRoot" placeholder="子树根路径，如 /region/us"/>
+    <button id="querySubtree">查询子树</button>
+    <button id="rollupRoot">RollUp 根</button>
+    <a id="exportLink" href="/api/export.csv" download="metrics.csv">导出 CSV</a>
+  </section>
+  <section class="panels">
+    <div class="panel tree-panel">
+      <h2>节点树</h2>
+      <button id="refresh">刷新</button>
+      <ul id="tree"></ul>
+    </div>
+    <div class="panel">
+      <h2>子树汇总</h2>
+      <pre id="totals"></pre>
+    </div>
+    <div class="panel">
+      <h2>RollUp 结果</h2>
+      <pre id="rollupOut"></pre>
+    </div>
+  </section>
+  <script src="/static/app.js"></script>
+</body>
+</html>
