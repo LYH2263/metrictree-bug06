@@ -1,0 +1,13 @@
+body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #f0f4f8; color: #1a1a2e; }
+header { margin-bottom: 1rem; border-bottom: 2px solid #4361ee; padding-bottom: 0.5rem; }
+h1 { color: #4361ee; margin: 0; }
+.toolbar { margin-bottom: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; }
+.toolbar input { flex: 1; min-width: 200px; padding: 6px 10px; border: 1px solid #ccc; border-radius: 4px; }
+.panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+.panel { background: #fff; border: 1px solid #ddd; border-radius: 8px; padding: 1rem; box-shadow: 0 2px 4px rgba(0,0,0,0.06); }
+.tree-panel ul { list-style: none; padding-left: 0; max-height: 400px; overflow: auto; }
+.tree-panel li { padding: 4px 0 4px 12px; border-left: 2px solid #4361ee; margin: 2px 0; font-family: monospace; font-size: 0.9rem; }
+.tree-panel li.child { margin-left: 1rem; border-left-color: #90b4f4; }
+pre { background: #f8f9fa; padding: 0.75rem; overflow: auto; max-height: 360px; border-radius: 4px; font-size: 0.85rem; }
+button, a#exportLink { padding: 6px 14px; border: none; background: #4361ee; color: #fff; border-radius: 4px; cursor: pointer; text-decoration: none; font-size: 0.9rem; }
+button:hover, a#exportLink:hover { background: #3a56d4; }
